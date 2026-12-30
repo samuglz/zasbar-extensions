@@ -12,6 +12,13 @@ foreach ($program in $card.programs | Where-Object { $_ }) {
     $new = if ($before -and $program.url -notin $before.programs.url) { 'new program' } else { 'runs a program' }
     "- **WARNING:** ${new}: ``$($program.name)`` from $($program.url) ($($program.size) bytes). It runs with the user's permissions: check that the repository is the program's official one"
 }
+if ($account = $card.oauth) {
+    # The card has no whole addresses: these four are all a reviewer can compare.
+    $sign = { param($o) "$($o.name)|$($o.hosts)|$($o.clientId)|$($o.scopes)" }
+    $what = if (-not $before.oauth) { 'new sign-in' } elseif ((& $sign $account) -ne (& $sign $before.oauth)) { 'changes the sign-in' } else { 'signs in' }
+    $client = if ($account.clientId) { "with the app ``$($account.clientId)``" } else { 'and each user sets their own app' }
+    "- **WARNING:** ${what}: ``$($account.name)`` at $(List $account.hosts) $client, asking for $(List $account.scopes). Check that the hosts are the provider's, the app is the author's and the scopes are the fewest that work"
+}
 # The approved author, so a pull request cannot grant itself ownership by editing the manifest.
 $owner = if ($before) { $before.author } else { $card.author }
 if ($owner -ne $PrAuthor) { "- **WARNING:** the extension belongs to ``$owner`` and this was opened by ``$PrAuthor``" }

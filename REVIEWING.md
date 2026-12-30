@@ -11,6 +11,10 @@ The check writes a report in the summary of its run. Read it, then the changes.
   a look-alike name. The code must call it only for what the README says, and pass secrets through
   `env` or `input`, never as arguments. The check compares the size and SHA-256 of the download;
   it does not say the program is safe.
+- **Signing in gives the extension a token of the user's account.** Every address in `oauth`
+  belongs to the provider it names: read the whole addresses in `zasbar.json`, not only the hosts
+  in the report. A `clientId` must be the author's own app, never one copied from another product,
+  and the scopes the fewest the README needs. A `clientSecret` in a manifest is public.
 - Tokens and passwords only go to the service they belong to, in headers, never in addresses.
 - Nothing of the user is written where others can read it (issues, comments, gists, public repos).
 - Changes that delete or publish something ask first (`confirm`, `danger`).
