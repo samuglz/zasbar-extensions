@@ -32,6 +32,10 @@ Assert ($index.extensions[0].es.title -eq 'canción') 'utf8'
 Set-Content "$dir/removed.json" '[]'
 & "$PSScriptRoot/catalog.ps1" -Repo $dir -Zasbar $fake -Out "$dir/index.json"
 Assert ((Get-Content "$dir/index.json" -Raw) -match '"removed":\s*\[\s*\]') 'empty list stays a list'
+git -C $dir rm -rq extensions
+& "$PSScriptRoot/catalog.ps1" -Repo $dir -Zasbar $fake -Out "$dir/index.json"
+Assert ((Get-Content "$dir/index.json" -Raw) -match '"extensions":\s*\[\s*\]') 'an empty store'
+New-Item -ItemType Directory -Force "$dir/extensions/one" | Out-Null
 Set-Content $fake 'exit 1'
 $failed = $false; try { & "$PSScriptRoot/catalog.ps1" -Repo $dir -Zasbar $fake -Out "$dir/index.json" } catch { $failed = $true }
 Assert $failed 'a broken extension stops the catalog'
