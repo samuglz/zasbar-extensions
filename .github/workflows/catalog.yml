@@ -1,0 +1,36 @@
+name: Catalog
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Build index.json and publish it on the catalog branch
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zasbar = ./tools/install-zasbar.ps1
+          $index = Join-Path $env:RUNNER_TEMP 'index.json'
+          ./tools/catalog.ps1 -Repo . -Zasbar $zasbar -Out $index
+          # A branch with a single generated commit: the approved commits live on main.
+          git switch --orphan catalog
+          Copy-Item $index index.json
+          git add index.json
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Update the catalog"
+          git push --force origin catalog
+          if ($LASTEXITCODE) { throw 'Could not publish the catalog' }

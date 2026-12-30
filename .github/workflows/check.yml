@@ -1,0 +1,41 @@
+name: Check
+
+# Never pull_request_target: this runs files that come from the pull request.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Test the tools
+        shell: pwsh
+        run: |
+          foreach ($test in Get-ChildItem tools/*.test.ps1) {
+            pwsh -NoProfile -File $test
+            if ($LASTEXITCODE) { exit 1 }
+          }
+      - name: Check the extensions
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $zasbar = ./tools/install-zasbar.ps1
+          $index = Join-Path $env:RUNNER_TEMP 'index.json'
+          git show origin/catalog:index.json > $index
+          if ($LASTEXITCODE) { Remove-Item $index }
+          $report = pwsh -NoProfile -File ./tools/check_pr.ps1 -Base $env:BASE -Zasbar $zasbar -PrAuthor $env:PR_AUTHOR -Owner $env:OWNER -Index $index
+          $code = $LASTEXITCODE
+          $report | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY
+          exit $code
