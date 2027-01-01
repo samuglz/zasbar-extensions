@@ -1,0 +1,77 @@
+{
+  "removed": [],
+  "version": 1,
+  "extensions": [
+    {
+      "api": 7,
+      "author": "samuglz",
+      "en": {
+        "commands": [
+          "Generate Password",
+          "Generate UUID",
+          "Base64 Encode or Decode",
+          "URL Encode or Decode",
+          "Read JWT",
+          "Hash Text",
+          "Convert Date and Timestamp",
+          "Lorem Ipsum"
+        ],
+        "description": "Passwords, UUIDs, hashes, encoders and dates, without internet",
+        "title": "Developer Tools"
+      },
+      "es": {
+        "commands": [
+          "Generar contraseña",
+          "Generar UUID",
+          "Codificar o descodificar Base64",
+          "Codificar o descodificar URL",
+          "Leer JWT",
+          "Calcular hash",
+          "Convertir fecha y timestamp",
+          "Lorem ipsum"
+        ],
+        "description": "Contraseñas, UUID, hashes, codificadores y fechas, sin internet",
+        "title": "Herramientas de desarrollo"
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "size": 798
+        },
+        {
+          "path": "icon.svg",
+          "size": 209
+        },
+        {
+          "path": "index.js",
+          "size": 10346
+        },
+        {
+          "path": "lang/es.json",
+          "size": 1606
+        },
+        {
+          "path": "zasbar.json",
+          "size": 648
+        }
+      ],
+      "icon": {
+        "dark": "icon.svg",
+        "light": "icon.svg"
+      },
+      "id": "developer-tools",
+      "network": [],
+      "oauth": null,
+      "passwords": [],
+      "programs": [],
+      "screenshots": [
+        "1-password.png",
+        "2-jwt.png",
+        "3-uuid.png"
+      ],
+      "version": "1.0.1",
+      "updated": "2027-01-01",
+      "commit": "7f51c16791c96c27079dfa4f0d16f6f303d99950"
+    }
+  ]
+}
