@@ -1,0 +1,18 @@
+{
+  "api": 7,
+  "icon": "icon.svg",
+  "title": "Developer Tools",
+  "description": "Passwords, UUIDs, hashes, encoders and dates, without internet",
+  "version": "1.0.0",
+  "author": "samuglz",
+  "commands": [
+    { "name": "password", "title": "Generate Password" },
+    { "name": "uuid", "title": "Generate UUID" },
+    { "name": "base64", "title": "Base64 Encode or Decode" },
+    { "name": "url", "title": "URL Encode or Decode" },
+    { "name": "jwt", "title": "Read JWT" },
+    { "name": "hash", "title": "Hash Text" },
+    { "name": "timestamp", "title": "Convert Date and Timestamp" },
+    { "name": "lorem", "title": "Lorem Ipsum" }
+  ]
+}
