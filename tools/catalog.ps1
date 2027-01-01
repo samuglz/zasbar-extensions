@@ -13,6 +13,8 @@ $extensions = @(foreach ($folder in $folders) {
     $card = ($report | ConvertFrom-Json).card
     $commit = git -C $Repo log -1 --format=%H -- "extensions/$($folder.Name)"
     if (-not $commit) { throw "No commit for $($folder.Name)" }
+    # The day of that commit, shown in the store page.
+    $card | Add-Member updated (git -C $Repo log -1 --format=%cs $commit)
     $card | Add-Member commit $commit -PassThru
 })
 @{ version = 1; extensions = $extensions; removed = $removed } | ConvertTo-Json -Depth 10 | Set-Content $Out -Encoding utf8NoBOM
