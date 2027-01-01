@@ -3,7 +3,7 @@
   "icon": "icon.svg",
   "title": "Developer Tools",
   "description": "Passwords, UUIDs, hashes, encoders and dates, without internet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "samuglz",
   "commands": [
     { "name": "password", "title": "Generate Password" },
