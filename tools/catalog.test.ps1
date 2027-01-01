@@ -28,6 +28,7 @@ Assert ($index.version -eq 1) 'version'
 Assert (($index.extensions.id -join ',') -eq 'one,two') "ids $($index.extensions.id)"
 Assert ($index.extensions[0].commit -eq $one -and $index.extensions[1].commit -eq $two) 'commits'
 Assert (($index.removed -join ',') -eq 'gone') 'removed'
+Assert ($index.extensions[0].updated -match '^\d{4}-\d{2}-\d{2}$') 'date'
 Assert ($index.extensions[0].es.title -eq 'canción') 'utf8'
 Set-Content "$dir/removed.json" '[]'
 & "$PSScriptRoot/catalog.ps1" -Repo $dir -Zasbar $fake -Out "$dir/index.json"
